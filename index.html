@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Coins Charger - شحن عملات التيك توك</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .tiktok-gradient {
+            background: linear-gradient(45deg, #fe2c55, #25f4ee);
+        }
+        
+        .coin-glow {
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            animation: coinPulse 2s infinite;
+        }
+        
+        @keyframes coinPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); }
+            50% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.9); }
+        }
+        
+        .avatar-placeholder {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .loading-dots {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+        
+        .loading-dots div {
+            position: absolute;
+            top: 33px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #fe2c55;
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+        
+        .loading-dots div:nth-child(1) {
+            left: 8px;
+            animation: loading1 0.6s infinite;
+        }
+        
+        .loading-dots div:nth-child(2) {
+            left: 8px;
+            animation: loading2 0.6s infinite;
+        }
+        
+        .loading-dots div:nth-child(3) {
+            left: 32px;
+            animation: loading2 0.6s infinite;
+        }
+        
+        .loading-dots div:nth-child(4) {
+            left: 56px;
+            animation: loading3 0.6s infinite;
+        }
+        
+        @keyframes loading1 {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes loading3 {
+            0% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+        
+        @keyframes loading2 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(24px, 0); }
+        }
+
+        .coin-package {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .coin-package::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+        
+        .coin-package:hover::before {
+            animation: shine 0.5s ease-in-out;
+        }
+        
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+                opacity: 0;
+            }
+        }
+        
+        .coin-package:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .charge-button {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(45deg, #28a745, #20c997);
+            transition: all 0.3s ease;
+        }
+        
+        .charge-button:hover {
+            background: linear-gradient(45deg, #20c997, #28a745);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(40, 167, 69, 0.4);
+        }
+        
+        .charge-button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .charge-button:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .notification {
+            animation: slideInTop 0.5s ease;
+        }
+        
+        @keyframes slideInTop {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+        }
+        
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2.4);
+                opacity: 0;
+            }
+        }
+
+        .custom-input:focus {
+            box-shadow: 0 0 0 3px rgba(254, 44, 85, 0.1);
+            border-color: #fe2c55;
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .payment-modal {
+            backdrop-filter: blur(15px);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .visa-card {
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visa-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: cardShine 3s infinite;
+        }
+
+        @keyframes cardShine {
+            0%, 100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .card-number {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+            font-size: 1.3rem;
+        }
+
+        .processing-animation {
+            animation: processing 1.5s infinite;
+        }
+
+        @keyframes processing {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-purple-900 to-pink-900 text-white min-h-screen">
+    
+    <!-- Header مع تأثيرات -->
+    <div class="tiktok-gradient p-1">
+        <div class="bg-gray-900 p-4 text-center">
+            <div class="flex items-center justify-center space-x-3 space-x-reverse">
+                <i class="fas fa-shield-check text-green-400 text-xl"></i>
+                <span class="text-lg font-bold">شحن عملات TikTok الآمن والسريع - كل 1000</span>
+                <div class="pulse-ring absolute w-8 h-8 border-2 border-green-400 rounded-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto p-6">
+        
+        <!-- Header الرئيسي -->
+        <div class="glass-effect rounded-3xl p-8 mb-8 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500"></div>
+            
+            <div class="text-center">
+                <div class="floating mb-6">
+                    <div class="relative inline-block">
+                        <img src="ChatGPT Image Aug 31, 2025, 06_40_25 AM.png" alt="TikTok logo with golden coins around it, premium charging service branding" class="w-20 h-20 mx-auto rounded-full coin-glow">
+                        <div class="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-black font-bold text-sm">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl font-black mb-4 bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
+                    مرحبا بك في وكاله الفرعون 
+
+                </h1>
+                <p class="text-xl text-gray-300 font-medium">شحن عملات التيك توك بأسرع وأأمن طريقة</p>
+                
+                <!-- عرض السعر الجديد -->
+                <div class="mt-6 bg-gradient-to-r from-green-600/20 to-green-500/20 border border-green-500 rounded-xl p-4 inline-block">
+                    <div class="flex items-center justify-center space-x-3 space-x-reverse">
+                        <i class="fas fa-fire text-orange-400 text-2xl"></i>
+                        <span class="text-green-400 font-bold text-xl">عرض خاص: كل 1000 عملة بـ 1 دولار فقط!</span>
+                        <i class="fas fa-coins text-yellow-400 text-2xl"></i>
+                    </div>
+                    <div class="text-sm text-green-300 mt-2">أفضل سعر في السوق - وفر 85% من السعر العادي!</div>
+                </div>
+                
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-3 gap-6 mt-8 max-w-lg mx-auto">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-400">99.9%</div>
+                        <div class="text-sm text-gray-400">معدل النجاح</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-400">24/7</div>
+                        <div class="text-sm text-gray-400">خدمة مستمرة</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-400">10K+</div>
+                        <div class="text-sm text-gray-400">عميل راضي</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم البحث -->
+        <div class="glass-effect rounded-2xl p-6 mb-8">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-search text-2xl text-pink-400 ml-3"></i>
+                <h2 class="text-2xl font-bold">البحث عن المستخدم</h2>
+            </div>
+            
+            <div class="flex gap-4 max-w-2xl mx-auto">
+                <div class="flex-1 relative">
+                    <input 
+                        type="text" 
+                        id="usernameInput" 
+                        placeholder="أدخل اسم المستخدم (بدون @)"
+                        class="w-full p-4 rounded-xl bg-gray-800 text-white border-2 border-gray-600 custom-input focus:outline-none transition-all duration-300"
+                    >
+                    <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <button 
+                    onclick="searchUser()" 
+                    id="searchBtn"
+                    class="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 px-8 py-4 rounded-xl font-bold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl"
+                >
+                    <i class="fas fa-search ml-2"></i>بحث
+                </button>
+            </div>
+            
+            <!-- أمثلة للاختبار -->
+          
+
+            <!-- حالة الخادم -->
+            <div class="text-center mt-4">
+                <div id="serverStatus" class="text-sm text-gray-400 flex items-center justify-center">
+                    <i class="fas fa-spinner fa-spin ml-1"></i>
+                    فحص حالة الخادم...
+                </div>
+            </div>
+        </div>
+
+        <!-- حالة التحميل -->
+        <div id="loading" class="hidden">
+            <div class="glass-effect rounded-2xl p-8 text-center">
+                <div class="loading-dots mx-auto mb-6">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <p class="text-2xl font-bold mb-3" id="loadingText">🔍 جاري البحث في TikTok...</p>
+                <p class="text-gray-400" id="loadingStatus">جاري الاتصال بالخادم...</p>
+                
+                <!-- شريط التقدم -->
+                <div class="w-full bg-gray-700 rounded-full h-2 mt-4">
+                    <div class="bg-gradient-to-r from-pink-500 to-purple-500 h-2 rounded-full animate-pulse" style="width: 60%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة المستخدم -->
+        <div id="userCard" class="hidden">
+            <div class="grid lg:grid-cols-2 gap-8">
+                
+                <!-- معلومات المستخدم -->
+                <div class="glass-effect rounded-2xl p-6 border-2 border-green-500/30">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-user-check text-2xl text-green-400 ml-3"></i>
+                        <h2 class="text-2xl font-bold text-green-400">تم العثور على المستخدم</h2>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <div class="relative inline-block mb-4">
+                            <!-- صورة المستخدم -->
+                            <div class="relative">
+                                <img id="userAvatar" src="" alt="صورة المستخدم" 
+                                     class="w-32 h-32 rounded-full mx-auto border-4 border-pink-500 object-cover shadow-2xl" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7ac6c9de-c95c-47d6-b254-51e367208ea0.png">
+                                <div id="avatarPlaceholder" 
+                                     class="w-32 h-32 rounded-full mx-auto border-4 border-pink-500 avatar-placeholder flex items-center justify-center text-4xl font-bold text-white shadow-2xl hidden">
+                                    <span id="avatarInitial">?</span>
+                                </div>
+                                
+                                <!-- مؤشر الحالة -->
+                                <div class="absolute -bottom-2 -right-2 bg-green-500 w-8 h-8 rounded-full border-4 border-gray-900 flex items-center justify-center">
+                                    <i class="fas fa-check text-white text-sm"></i>
+                                </div>
+                                
+                                <!-- تأثير النبضة -->
+                                <div class="absolute inset-0 rounded-full border-4 border-pink-400 pulse-ring"></div>
+                            </div>
+                        </div>
+                        
+                        <h3 id="displayName" class="text-3xl font-black mb-2"></h3>
+                        <p id="username" class="text-xl text-gray-400 mb-3"></p>
+                        <p id="bio" class="text-sm text-gray-300 max-w-md mx-auto leading-relaxed whitespace-pre-line bg-gray-800/50 p-3 rounded-lg"></p>
+                        
+                        <div id="verifiedBadge" class="hidden inline-flex items-center mt-3 bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-bold">
+                            <i class="fas fa-check-circle ml-2"></i>
+                            حساب موثق
+                        </div>
+                    </div>
+                    
+                    <!-- إحصائيات المستخدم -->
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gradient-to-br from-pink-600/20 to-pink-700/20 rounded-xl p-4 text-center border border-pink-500/30">
+                            <div id="followers" class="text-2xl font-bold text-pink-400">0</div>
+                            <div class="text-sm text-pink-200">متابعين</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-600/20 to-blue-700/20 rounded-xl p-4 text-center border border-blue-500/30">
+                            <div id="following" class="text-2xl font-bold text-blue-400">0</div>
+                            <div class="text-sm text-blue-200">يتابع</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-yellow-600/20 to-yellow-700/20 rounded-xl p-4 text-center border border-yellow-500/30">
+                            <div id="likes" class="text-2xl font-bold text-yellow-400">0</div>
+                            <div class="text-sm text-yellow-200">إعجابات</div>
+                        </div>
+                    </div>
+
+                    <!-- معلومات البيانات -->
+                    <div class="bg-gray-800/50 rounded-xl p-4">
+                        <h4 class="text-lg font-bold mb-3 flex items-center">
+                            <i class="fas fa-database text-green-400 ml-2"></i>
+                            معلومات البيانات
+                        </h4>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">المصدر:</span>
+                                <span class="text-green-400 font-bold">TikTok مباشرة</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">آخر تحديث:</span>
+                                <span id="lastUpdate">الآن</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">من الـ Cache:</span>
+                                <span id="cached">لا</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">نوع الصورة:</span>
+                                <span id="imageType">حقيقية</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- قسم الشحن -->
+                <div class="glass-effect rounded-2xl p-6 border-2 border-yellow-500/30">
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-coins text-2xl text-yellow-400 ml-3"></i>
+                        <h2 class="text-2xl font-bold text-yellow-400">شحن العملات</h2>
+                        <div class="mr-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold animate-pulse">
+                            عرض خاص!
+                        </div>
+                    </div>
+
+                    <!-- باقات الشحن بالأسعار الجديدة -->
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="coin-package bg-gradient-to-br from-blue-600/20 to-purple-600/20 rounded-xl p-4 text-center cursor-pointer border border-blue-500/30" onclick="selectPackage(100, 0.30)">
+                            <img src="photo_2025-08-31_06-55-37.jpg" alt="Small coin package with 100 golden coins, starter pack for beginners" class="w-12 h-12 mx-auto mb-3 floating">
+                            <div class="text-2xl font-bold text-yellow-400">100</div>
+                            <div class="text-sm text-gray-300 mb-2">عملة</div>
+                            <div class="text-lg font-bold text-green-400">$0.10</div>
+                            <div class="text-xs text-gray-400 line-through">$10.00</div>
+                            <div class="mt-2 bg-blue-500/20 text-blue-400 text-xs px-2 py-1 rounded-full">
+                                للمبتدئين
+                            </div>
+                        </div>
+
+                        <div class="coin-package bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-xl p-4 text-center cursor-pointer border border-purple-500/30" onclick="selectPackage(500, 1.50)">
+                            <img src="photo_2025-08-31_06-55-37.jpg" alt="Medium coin package with 500 golden coins, popular choice for regular users" class="w-12 h-12 mx-auto mb-3 floating" style="animation-delay: 0.5s;">
+                            <div class="text-2xl font-bold text-yellow-400">500</div>
+                            <div class="text-sm text-gray-300 mb-2">عملة</div>
+                            <div class="text-lg font-bold text-green-400">$0.50</div>
+                            <div class="text-xs text-gray-400 line-through">$50.00</div>
+                            <div class="mt-2 bg-purple-500/20 text-purple-400 text-xs px-2 py-1 rounded-full">
+                                أفضل قيمة
+                            </div>
+                        </div>
+
+                        <div class="coin-package bg-gradient-to-br from-yellow-600/20 to-red-600/20 rounded-xl p-4 text-center cursor-pointer border border-yellow-500/30" onclick="selectPackage(1000, 3.00)">
+                            <img src="photo_2025-08-31_06-55-37.jpg" alt="Large coin package with 1000 golden coins, premium pack for heavy users" class="w-12 h-12 mx-auto mb-3 floating" style="animation-delay: 1s;">
+                            <div class="text-2xl font-bold text-yellow-400">1000</div>
+                            <div class="text-sm text-gray-300 mb-2">عملة</div>
+                            <div class="text-lg font-bold text-green-400">$1.00</div>
+                            <div class="text-xs text-gray-400 line-through">$100.00</div>
+                            <div class="mt-2 bg-red-500/20 text-red-400 text-xs px-2 py-1 rounded-full">
+                                الأكثر شعبية
+                            </div>
+                        </div>
+
+                        <div class="coin-package bg-gradient-to-br from-green-600/20 to-teal-600/20 rounded-xl p-4 text-center cursor-pointer border border-green-500/30" onclick="selectPackage(5000, 15.00)">
+                            <img src="photo_2025-08-31_06-55-37.jpg" alt="Extra large coin package with 5000 golden coins, VIP pack for professional users" class="w-12 h-12 mx-auto mb-3 floating" style="animation-delay: 1.5s;">
+                            <div class="text-2xl font-bold text-yellow-400">5000</div>
+                            <div class="text-sm text-gray-300 mb-2">عملة</div>
+                            <div class="text-lg font-bold text-green-400">$5.00</div>
+                            <div class="text-xs text-gray-400 line-through">$500.00</div>
+                            <div class="mt-2 bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full">
+                                VIP
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- شحن مخصص -->
+                    <div class="bg-gray-800/50 rounded-xl p-4 mb-6">
+                        <h4 class="text-lg font-bold mb-3 flex items-center">
+                            <i class="fas fa-sliders-h text-purple-400 ml-2"></i>
+                            شحن مخصص
+                        </h4>
+                        <div class="flex gap-3">
+                            <div class="flex-1">
+                                <input 
+                                    type="number" 
+                                    id="customCoins" 
+                                    placeholder="عدد العملات المطلوب"
+                                    min="1"
+                                    max="50000"
+                                    class="w-full p-3 rounded-lg bg-gray-700 text-white border border-gray-600 custom-input focus:outline-none"
+                                >
+                            </div>
+                            <button onclick="calculateCustomPrice()" class="bg-purple-600 hover:bg-purple-700 px-4 py-3 rounded-lg transition-colors">
+                                <i class="fas fa-calculator"></i>
+                            </button>
+                        </div>
+                        <div id="customPrice" class="text-center mt-2 text-sm text-gray-400"></div>
+                        <div class="text-xs text-center mt-1 text-green-400">
+                            💡 السعر: 1 دولار لكل 1000 عملة
+                        </div>
+                    </div>
+
+                    <!-- معلومات الباقة المحددة -->
+                    <div id="selectedPackage" class="bg-gradient-to-r from-yellow-600/20 to-yellow-500/20 rounded-xl p-4 mb-6 border border-yellow-500/50 hidden">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-lg font-bold text-yellow-400">الباقة المحددة</div>
+                                <div class="text-sm text-gray-300">
+                                    <span id="selectedCoins">0</span> عملة - 
+                                    <span id="selectedPrice">$0</span>
+                                </div>
+                            </div>
+                            <div class="text-2xl">
+                                <i class="fas fa-coins text-yellow-400"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار الشحن -->
+                    <div class="space-y-3">
+                        <button id="chargeBtn" onclick="processCharge()" class="w-full charge-button text-white font-bold py-4 px-6 rounded-xl text-lg transition-all duration-300 shadow-lg relative overflow-hidden opacity-50" disabled>
+                            <i class="fas fa-credit-card ml-2"></i>
+                            شحن العملات الآن
+                        </button>
+                        
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="simulateGift()" class="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300">
+                                <i class="fas fa-gift ml-2"></i>
+                                إرسال هدية
+                            </button>
+                            <button onclick="showPaymentMethods()" class="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-lg transition-all duration-300">
+                                <i class="fas fa-wallet ml-2"></i>
+                                طرق الدفع
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- معلومات الفيزا المحفوظة -->
+                    <div class="mt-6 bg-blue-600/20 border border-blue-500/50 rounded-xl p-4">
+                        <h4 class="text-lg font-bold mb-3 flex items-center text-blue-400">
+                            <i class="fab fa-cc-visa text-2xl ml-2"></i>
+                            بطاقة الدفع المحفوظة
+                        </h4>
+                        <div class="visa-card">
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="text-lg font-bold">VISA</div>
+                                <div class="text-sm opacity-75">صالحة حتى 12/27</div>
+                            </div>
+                            <div class="card-number text-center mb-4">
+                                 7438 **** **** **** 
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="text-sm">Ahmed Mohamed</div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-400 ml-1"></i>
+                                    <span class="text-green-400 text-sm">موثقة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الضمانات -->
+                    <div class="mt-6 grid grid-cols-3 gap-2 text-xs text-gray-400">
+                        <div class="text-center">
+                            <i class="fas fa-shield-alt text-green-400 mb-1"></i>
+                            <div>آمن 100%</div>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-bolt text-yellow-400 mb-1"></i>
+                            <div>فوري</div>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-undo text-blue-400 mb-1"></i>
+                            <div>استرداد مجاني</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- رسالة الخطأ -->
+        <div id="errorMessage" class="hidden">
+            <div class="glass-effect rounded-2xl p-6 border-2 border-red-500/50 text-center">
+                <i class="fas fa-exclamation-triangle text-4xl text-red-400 mb-4"></i>
+                <h3 class="text-xl font-bold text-red-400 mb-2">حدث خطأ!</h3>
+                <p id="errorText" class="text-gray-300"></p>
+                <button onclick="hideAll()" class="mt-4 bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg transition-colors">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment Processing Modal -->
+        <div id="paymentModal" class="fixed inset-0 payment-modal z-50 flex items-center justify-center hidden">
+            <div class="glass-effect rounded-2xl p-8 max-w-md w-full mx-4 border border-white/20">
+                <div class="text-center">
+                    <div id="paymentStep1" class="payment-step">
+                        <i class="fab fa-cc-visa text-6xl text-blue-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">تأكيد الدفع</h3>
+                        <div class="bg-gray-800 rounded-lg p-4 mb-4">
+                            <div class="text-sm text-gray-400 mb-2">المبلغ المطلوب:</div>
+                            <div class="text-3xl font-bold text-green-400" id="paymentAmount">$0.00</div>
+                        </div>
+                        <div class="bg-blue-600/20 border border-blue-500/50 rounded-lg p-3 mb-4">
+                            <div class="text-sm text-blue-400 mb-1">بطاقة الدفع:</div>
+                            <div class="card-number text-blue-300">7438 **** **** **** </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button onclick="confirmPayment()" class="flex-1 bg-green-600 hover:bg-green-700 py-3 px-4 rounded-lg font-bold transition-colors">
+                                <i class="fas fa-check ml-2"></i>تأكيد الدفع
+                            </button>
+                            <button onclick="closePaymentModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 py-3 px-4 rounded-lg font-bold transition-colors">
+                                إلغاء
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="paymentStep2" class="payment-step hidden">
+                        <div class="processing-animation mb-4">
+                            <i class="fas fa-credit-card text-6xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">جاري معالجة الدفع...</h3>
+                        <div class="bg-gray-800 rounded-lg p-4 mb-4">
+                            <div class="flex items-center justify-center">
+                                <div class="loading-dots">
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                    <div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-400">يرجى عدم إغلاق النافذة...</div>
+                    </div>
+
+                    <div id="paymentStep3" class="payment-step hidden">
+                        <div class="text-center">
+                            <div class="w-20 h-20 mx-auto mb-4 bg-green-500 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-white text-3xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-green-400 mb-4">تم الدفع بنجاح!</h3>
+                            <div class="bg-green-600/20 border border-green-500/50 rounded-lg p-4 mb-4">
+                                <div class="text-sm text-green-300 mb-2">تفاصيل العملية:</div>
+                                <div class="text-lg font-bold" id="successDetails"></div>
+                            </div>
+                            <button onclick="closePaymentModal()" class="w-full bg-green-600 hover:bg-green-700 py-3 px-4 rounded-lg font-bold transition-colors">
+                                <i class="fas fa-times ml-2"></i>إغلاق
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-20 bg-gray-900/50 backdrop-blur-sm border-t border-gray-700">
+        <div class="max-w-6xl mx-auto p-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 text-pink-400">TikTok Charger</h3>
+                    <p class="text-gray-400 text-sm">الحل الأمثل لشحن عملات TikTok بسرعة وأمان.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3 text-white">الخدمات</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>شحن العملات</li>
+                        <li>الهدايا المميزة</li>
+                        <li>الباقات المخصصة</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3 text-white">الدعم</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li>مركز المساعدة</li>
+                        <li>التواصل معنا</li>
+                        <li>الأسئلة الشائعة</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-3 text-white">تابعنا</h4>
+                    <div class="flex space-x-3 space-x-reverse">
+                        <a href="#" class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center hover:bg-pink-700 transition-colors">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center hover:bg-purple-700 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center">
+                <p class="text-gray-400 text-sm">
+                    © 2025 TikTok Charger. جميع الحقوق محفوظة.
+                   
+                   
+                </p>
+            </div>
+        </div>
+    </footer>
+
+   <script>
+        const API_BASE = 'http://localhost:3000';
+        let isSearching = false;
+        let currentUser = null;
+        let selectedCoins = 0;
+        let selectedPrice = 0;
+
+        // فحص حالة الخادم عند التحميل
+        async function checkServerStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/api/status`);
+                const data = await response.json();
+                
+                document.getElementById('serverStatus').innerHTML = `
+                    <i class="fas fa-check-circle text-green-400 ml-1"></i>
+                    الخادم متصل - وقت التشغيل: ${Math.floor(data.uptime / 60)} دقيقة
+                `;
+            } catch (error) {
+                document.getElementById('serverStatus').innerHTML = `
+                    <i class="fas fa-times-circle text-red-400 ml-1"></i>
+                    خطأ في الاتصال بالخادم - تأكد من تشغيله
+                `;
+            }
+        }
+
+        function searchExample(username) {
+            document.getElementById('usernameInput').value = username;
+            searchUser();
+        }
+
+        async function searchUser() {
+            if (isSearching) return;
+            
+            const username = document.getElementById('usernameInput').value.trim();
+            
+            if (!username) {
+                showError('يرجى إدخال اسم المستخدم');
+                return;
+            }
+
+            isSearching = true;
+            hideAll();
+            
+            // إظهار حالة التحميل
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('searchBtn').disabled = true;
+            document.getElementById('searchBtn').innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i>جاري البحث...';
+
+            try {
+                updateLoadingStatus('جاري الاتصال بالخادم...');
+                
+                const response = await fetch(`${API_BASE}/api/user/${username}`);
+                
+                if (!response.ok) {
+                    throw new Error(`خطأ في الخادم: ${response.status}`);
+                }
+                
+                updateLoadingStatus('جاري معالجة البيانات...');
+                const result = await response.json();
+                
+                if (result.success) {
+                    currentUser = result.data;
+                    displayUser(result.data, result.cached);
+                } else {
+                    throw new Error(result.error || 'فشل في جلب البيانات');
+                }
+                
+            } catch (error) {
+                console.error('خطأ:', error);
+                showError(`خطأ: ${error.message}`);
+            } finally {
+                isSearching = false;
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('searchBtn').disabled = false;
+                document.getElementById('searchBtn').innerHTML = '<i class="fas fa-search ml-2"></i>بحث';
+            }
+        }
+
+        function updateLoadingStatus(message) {
+            document.getElementById('loadingStatus').textContent = message;
+        }
+
+        function displayUser(user, cached = false) {
+            // عرض الصورة الشخصية
+            const avatar = document.getElementById('userAvatar');
+            const placeholder = document.getElementById('avatarPlaceholder');
+            const initial = document.getElementById('avatarInitial');
+            
+            avatar.style.display = 'none';
+            placeholder.classList.add('hidden');
+            
+            if (user.avatar) {
+                const img = new Image();
+                img.onload = function() {
+                    avatar.src = user.avatar;
+                    avatar.style.display = 'block';
+                    
+                    // تحديد نوع الصورة
+                    const imageType = document.getElementById('imageType');
+                    if (user.avatarType === 'generated') {
+                        avatar.style.borderColor = '#ffa500';
+                        avatar.title = 'صورة مولدة تلقائياً';
+                        imageType.textContent = 'مولدة';
+                        imageType.className = 'text-orange-400';
+                    } else {
+                        avatar.style.borderColor = '#10b981';
+                        avatar.title = 'صورة حقيقية من TikTok';
+                        imageType.textContent = 'حقيقية';
+                        imageType.className = 'text-green-400';
+                    }
+                };
+                img.onerror = function() {
+                    initial.textContent = user.displayName.charAt(0).toUpperCase();
+                    placeholder.classList.remove('hidden');
+                };
+                img.src = user.avatar;
+            } else {
+                initial.textContent = user.displayName.charAt(0).toUpperCase();
+                placeholder.classList.remove('hidden');
+            }
+
+            // عرض البيانات
+            document.getElementById('displayName').textContent = user.displayName;
+            document.getElementById('username').textContent = '@' + user.username;
+            document.getElementById('bio').textContent = user.bio;
+            
+            // شارة التوثيق
+            const verifiedBadge = document.getElementById('verifiedBadge');
+            if (user.verified) {
+                verifiedBadge.classList.remove('hidden');
+            } else {
+                verifiedBadge.classList.add('hidden');
+            }
+            
+            // الإحصائيات
+            document.getElementById('followers').textContent = formatNumber(user.followerCount || user.followers);
+            document.getElementById('following').textContent = formatNumber(user.followingCount || user.following);
+            document.getElementById('likes').textContent = formatNumber(user.likesCount || user.likes);
+            
+            // معلومات البيانات
+            document.getElementById('lastUpdate').textContent = new Date(user.scrapedAt).toLocaleString('ar-SA');
+            document.getElementById('cached').textContent = cached ? 'نعم' : 'لا';
+            
+            // إظهار البطاقة
+            const userCard = document.getElementById('userCard');
+            userCard.classList.remove('hidden');
+            userCard.style.opacity = '0';
+            userCard.style.transform = 'translateY(30px)';
+            
+            setTimeout(() => {
+                userCard.style.transition = 'all 0.8s ease';
+                userCard.style.opacity = '1';
+                userCard.style.transform = 'translateY(0)';
+            }, 100);
+        }
+
+        function selectPackage(coins, price) {
+            selectedCoins = coins;
+            selectedPrice = price;
+            
+            // إزالة التحديد من جميع الباقات
+            document.querySelectorAll('.coin-package').forEach(pkg => {
+                pkg.classList.remove('ring-2', 'ring-yellow-400', 'bg-yellow-500/10');
+            });
+            
+            // إضافة التحديد للباقة المحددة
+            event.currentTarget.classList.add('ring-2', 'ring-yellow-400', 'bg-yellow-500/10');
+            
+            // عرض معلومات الباقة
+            document.getElementById('selectedCoins').textContent = coins;
+            document.getElementById('selectedPrice').textContent = '$' + price.toFixed(2);
+            document.getElementById('selectedPackage').classList.remove('hidden');
+            
+            // تفعيل زر الشحن
+            const chargeBtn = document.getElementById('chargeBtn');
+            chargeBtn.disabled = false;
+            chargeBtn.classList.remove('opacity-50');
+        }
+
+        function calculateCustomPrice() {
+            const coins = parseInt(document.getElementById('customCoins').value);
+            if (coins && coins > 0) {
+                // السعر الجديد: 1 دولار لكل 1000 عملة = 0.001 دولار للعملة الواحدة
+                const price = (coins * 0.001).toFixed(2);
+                document.getElementById('customPrice').innerHTML = `
+                    <span class="text-green-400 font-bold">السعر: $${price}</span>
+                    <button onclick="selectCustomPackage(${coins}, ${price})" class="ml-2 bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-xs">
+                        اختيار
+                    </button>
+                `;
+            }
+        }
+
+        function selectCustomPackage(coins, price) {
+            selectedCoins = coins;
+            selectedPrice = parseFloat(price);
+            
+            // إزالة التحديد من الباقات الأخرى
+            document.querySelectorAll('.coin-package').forEach(pkg => {
+                pkg.classList.remove('ring-2', 'ring-yellow-400', 'bg-yellow-500/10');
+            });
+            
+            // عرض معلومات الباقة المخصصة
+            document.getElementById('selectedCoins').textContent = coins;
+            document.getElementById('selectedPrice').textContent = '$' + parseFloat(price).toFixed(2);
+            document.getElementById('selectedPackage').classList.remove('hidden');
+            
+            // تفعيل زر الشحن
+            const chargeBtn = document.getElementById('chargeBtn');
+            chargeBtn.disabled = false;
+            chargeBtn.classList.remove('opacity-50');
+        }
+
+        function processCharge() {
+            if (!currentUser || selectedCoins === 0) {
+                showError('يرجى اختيار مستخدم وباقة شحن أولاً');
+                return;
+            }
+
+            // عرض modal الدفع
+            document.getElementById('paymentAmount').textContent = '$' + selectedPrice.toFixed(2);
+            document.getElementById('paymentModal').classList.remove('hidden');
+            
+            // إظهار الخطوة الأولى
+            showPaymentStep(1);
+        }
+
+        function confirmPayment() {
+            // الانتقال للخطوة الثانية - معالجة الدفع
+            showPaymentStep(2);
+            
+            // محاكاة معالجة الدفع
+            setTimeout(() => {
+                // عرض نتيجة الدفع الناجح
+                document.getElementById('successDetails').innerHTML = `
+                    <div class="text-green-400">تم شحن ${selectedCoins} عملة</div>
+                    <div class="text-green-300">لـ ${currentUser.displayName}</div>
+                    <div class="text-sm text-gray-400 mt-2">رقم العملية: #${generateTransactionId()}</div>
+                `;
+                showPaymentStep(3);
+                
+                // تأثيرات الاحتفال
+                showCelebration();
+                
+            }, 3000); // 3 ثواني لمعالجة الدفع
+        }
+
+        function showPaymentStep(step) {
+            // إخفاء جميع الخطوات
+            document.querySelectorAll('.payment-step').forEach(s => s.classList.add('hidden'));
+            
+            // إظهار الخطوة المطلوبة
+            document.getElementById(`paymentStep${step}`).classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.add('hidden');
+            
+            // إعادة تعيين modal للحالة الأولى
+            setTimeout(() => {
+                showPaymentStep(1);
+                resetSelection();
+            }, 300);
+        }
+
+        function generateTransactionId() {
+            return 'TK' + Date.now().toString().slice(-8) + Math.floor(Math.random() * 1000);
+        }
+
+        function simulateGift() {
+            if (!currentUser) {
+                showError('يرجى البحث عن مستخدم أولاً');
+                return;
+            }
+
+            const gifts = [
+                { name: 'وردة', cost: 1, icon: '🌹' },
+                { name: 'قلب', cost: 5, icon: '❤️' },
+                { name: 'تاج', cost: 10, icon: '👑' },
+                { name: 'صاروخ', cost: 50, icon: '🚀' }
+            ];
+
+            const randomGift = gifts[Math.floor(Math.random() * gifts.length)];
+            
+            if (confirm(`إرسال ${randomGift.icon} ${randomGift.name} لـ ${currentUser.displayName}؟\nالتكلفة: ${randomGift.cost} عملة`)) {
+                showGiftAnimation(randomGift.icon);
+                showNotification(`تم إرسال ${randomGift.name} بنجاح!`, 'success');
+            }
+        }
+
+        function showPaymentMethods() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 payment-modal z-50 flex items-center justify-center';
+            modal.innerHTML = `
+                <div class="glass-effect rounded-2xl p-8 max-w-md w-full mx-4 border border-white/20">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-6">طرق الدفع المتاحة</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-blue-600/20 border border-blue-500/50 rounded-lg p-4 flex items-center">
+                                <i class="fab fa-cc-visa text-3xl text-blue-400 ml-3"></i>
+                                <div class="text-right">
+                                    <div class="font-bold">Visa Card</div>
+                                    <div class="text-sm text-gray-300">**** **** **** 4387</div>
+                                    <div class="text-xs text-green-400">محفوظة ومؤمنة</div>
+                                </div>
+                                <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            </div>
+                            
+                            <div class="bg-gray-600/20 border border-gray-500/50 rounded-lg p-4 flex items-center opacity-50">
+                                <i class="fab fa-cc-mastercard text-3xl text-red-400 ml-3"></i>
+                                <div class="text-right">
+                                    <div class="font-bold">Mastercard</div>
+                                    <div class="text-sm text-gray-400">غير مربوطة</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-600/20 border border-gray-500/50 rounded-lg p-4 flex items-center opacity-50">
+                                <i class="fab fa-paypal text-3xl text-blue-300 ml-3"></i>
+                                <div class="text-right">
+                                    <div class="font-bold">PayPal</div>
+                                    <div class="text-sm text-gray-400">غير مربوطة</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="mt-6 w-full bg-gray-600 hover:bg-gray-700 py-3 px-4 rounded-lg font-bold transition-colors">
+                            إغلاق
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+            function showCelebration() {
+            const emojis = ['🎉', '🎊', '✨', '🌟', '💫', '🎈', '🎁', '💰', '🪙', '💎'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createConfetti(emojis[Math.floor(Math.random() * emojis.length)]);
+                }, i * 100);
+            }
+        }
+
+        function showGiftAnimation(gift) {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    createConfetti(gift);
+                }, i * 150);
+            }
+        }
+
+        function createConfetti(emoji) {
+            const confetti = document.createElement('div');
+            confetti.innerHTML = emoji;
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+            confetti.style.zIndex = '9999';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.transition = 'all 4s ease-out';
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.style.top = window.innerHeight + 50 + 'px';
+                confetti.style.transform = `rotate(${Math.random() * 720}deg)`;
+                confetti.style.opacity = '0';
+            }, 100);
+            
+            setTimeout(() => {
+                if (confetti.parentNode) {
+                    confetti.parentNode.removeChild(confetti);
+                }
+            }, 4000);
+        }
+
+        function resetSelection() {
+            selectedCoins = 0;
+            selectedPrice = 0;
+            document.getElementById('selectedPackage').classList.add('hidden');
+            document.getElementById('chargeBtn').disabled = true;
+            document.getElementById('chargeBtn').classList.add('opacity-50');
+            document.querySelectorAll('.coin-package').forEach(pkg => {
+                pkg.classList.remove('ring-2', 'ring-yellow-400', 'bg-yellow-500/10');
+            });
+        }
+
+        function formatNumber(num) {
+            if (typeof num === 'string') {
+                const cleanStr = num.toLowerCase().replace(/[,\s]/g, '');
+                const numValue = parseFloat(cleanStr);
+                
+                if (cleanStr.includes('k')) return (numValue * 1000).toLocaleString();
+                if (cleanStr.includes('m')) return (numValue * 1000000).toLocaleString();
+                if (cleanStr.includes('b')) return (numValue * 1000000000).toLocaleString();
+                
+                return numValue.toLocaleString();
+            }
+            
+            if (num >= 1000000000) {
+                return (num / 1000000000).toFixed(1) + 'B';
+            } else if (num >= 1000000) {
+                return (num / 1000000).toFixed(1) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(1) + 'K';
+            }
+            return num.toLocaleString();
+        }
+
+        function showNotification(message, type) {
+            const colors = {
+                success: 'bg-green-500 border-green-400',
+                error: 'bg-red-500 border-red-400',
+                info: 'bg-blue-500 border-blue-400'
+            };
+
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 left-4 right-4 ${colors[type]} text-white p-4 rounded-lg z-50 notification border-2`;
+            notification.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-white hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.transform = 'translateY(-100%)';
+                    setTimeout(() => {
+                        notification.parentNode.removeChild(notification);
+                    }, 300);
+                }
+            }, 4000);
+        }
+
+        function showError(message) {
+            document.getElementById('errorText').textContent = message;
+            document.getElementById('errorMessage').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('errorMessage').classList.add('hidden');
+            }, 5000);
+        }
+
+        function hideAll() {
+            document.getElementById('userCard').classList.add('hidden');
+            document.getElementById('errorMessage').classList.add('hidden');
+            document.getElementById('loading').classList.add('hidden');
+        }
+
+        // البحث عند الضغط على Enter
+        document.getElementById('usernameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchUser();
+            }
+        });
+
+        // تحديث السعر المخصص عند الكتابة (السعر الجديد: 1 دولار لكل 1000 عملة)
+        document.getElementById('customCoins').addEventListener('input', function() {
+            const coins = parseInt(this.value);
+            if (coins && coins > 0) {
+                // السعر الجديد: 1 دولار لكل 1000 عملة = 0.001 دولار للعملة الواحدة
+                const price = (coins * 0.001).toFixed(2);
+                document.getElementById('customPrice').innerHTML = `
+                    <span class="text-green-400 font-bold">السعر: $${price}</span>
+                    <button onclick="selectCustomPackage(${coins}, '${price}')" class="ml-2 bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-xs">
+                        اختيار
+                    </button>
+                `;
+            } else {
+                document.getElementById('customPrice').innerHTML = '';
+            }
+        });
+
+        // فحص حالة الخادم عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            checkServerStatus();
+            
+            // إعادة فحص الخادم كل 30 ثانية
+            setInterval(checkServerStatus, 30000);
+            
+            // رسالة ترحيبية
+            setTimeout(() => {
+                showNotification('🔥مرحبا بكم في وكاله الفرعون', 'success');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
+
